@@ -34,8 +34,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 ALLOWED_HOSTS = ['*']
 
 STATIC_URL = '/static/'
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'main_app/static')]
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Application definition
 
@@ -127,7 +130,12 @@ USE_TZ = True
 import os
 
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'main_app/static')]
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'main_app/static'),
+    os.path.join(BASE_DIR, 'main_app/springimge2'),
+    os.path.join(BASE_DIR, 'main_app/springimge3'),
+]
+
 
 TEMPLATES[0]['DIRS'] = [os.path.join(BASE_DIR, 'main_app/templates')]
 
