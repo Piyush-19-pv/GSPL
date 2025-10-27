@@ -1,0 +1,1395 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSPL Pvt Ltd</title>
+       <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+ <style>
+/* ---------------- Top Bar ---------------- */
+.top-bar {
+  background-color: #1f2937; /* dark gray */
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 20px;
+  font-size: 14px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.top-bar .contact-info span {
+  margin-right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.top-bar .social-icons i {
+  margin-left: 15px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.top-bar .social-icons i:hover {
+  color: #facc15; /* yellow hover */
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar {
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar .logo img {
+  height: 50px;
+  width: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.navbar .logo h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.navbar .logo span {
+  color: #facc15; /* accent yellow */
+}
+
+/* Nav Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #1f2937;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #facc15;
+}
+
+/* Sign-in / Feedback Button */
+.nav-links li a.sign-in {
+  background-color: #facc15;
+  color: #1f2937;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.nav-links li a.sign-in:hover {
+  background-color: #eab308;
+  color: white;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  min-width: 220px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 999;
+  flex-direction: column;
+}
+
+.dropdown-content li a {
+  display: block;
+  padding: 10px 15px;
+  color: #1f2937;
+}
+
+.dropdown-content li a:hover {
+  background-color: #f3f4f6;
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #1f2937;
+}
+
+/* ---------------- Mobile Responsiveness ---------------- */
+@media screen and (max-width: 992px) {
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    width: 100%;
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+  }
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+    margin: 10px 0;
+  }
+  .nav-links.show {
+    max-height: 1000px;
+  }
+  .hamburger {
+    display: block;
+  }
+  .dropdown-content {
+    position: static;
+    box-shadow: none;
+  }
+}
+</style>
+
+
+</head>
+<body>
+     <div class="top-bar">
+    <div class="contact-info">
+      <span><i class="fas fa-phone"></i> 91+9899212768</span>
+      <span><i class="fas fa-envelope"></i>"info@gurudevsprings.com"</span>
+      <span><i class="fas fa-map-marker-alt"></i> Faridabad</span>
+    </div>
+    <div class="social-icons">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-linkedin-in"></i>
+      <i class="fab fa-x-twitter"></i>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="{% static 'images/logogurdev.jpeg' %}" alt="GSPL Logo">
+      <h2><span>GSPL</span> Springs</h2>
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="{% url 'about' %}">About Us</a></li>
+      <li class="dropdown" onclick="toggleDropdown(event)">
+        <a href="#">Products <i class="fas fa-caret-down"></i></a>
+        <ul class="dropdown-content">
+            <li><a href="{% url 'clutch_springs_damper' %}">Clutch Springs (Damper)</a></li>
+    <li><a href="{% url 'clutch_rings' %}">Clutch Rings</a></li>
+    <li><a href="{% url 'clutch_springs_two' %}">Clutch Springs (Two Wheeler)</a></li>
+    <li><a href="{% url 'tie_rod_end_springs' %}">Tie Rod End Springs</a></li>
+    <li><a href="{% url 'gasket_springs' %}">Gasket Springs</a></li>
+    <li><a href="{% url 'tiller_springs' %}">Tiller Springs</a></li>
+    <li><a href="{% url 'rotavator_springs' %}">Rotavator Springs</a></li>
+    <li><a href="{% url 'hose_pipe_rings' %}">Hose Pipe Rings</a></li>
+    <li><a href="{% url 'starter_springs' %}">Starter Springs</a></li>
+    <li><a href="{% url 'shocker_springs' %}">Shocker Springs</a></li>
+    <li><a href="{% url 'cable_outers' %}">Cable Outers</a></li>
+    <li><a href="{% url 'wire_formings' %}">Wire Formings</a></li>
+    <li><a href="{% url 'piston_rings' %}">Piston Rings</a></li>
+    <li><a href="{% url 'auto_mirror_springs' %}">Auto Mirror Springs</a></li>
+    <li><a href="{% url 'flat_strip_springs' %}">Flat Strip Springs</a></li>
+    <li><a href="{% url 'dies_springs' %}">Dies Springs</a></li>
+    <li><a href="{% url 'extension_springs' %}">Extension Springs</a></li>
+    <li><a href="{% url 'valve_springs' %}">Valve Springs</a></li>
+    <li><a href="{% url 'value_added_products' %}">Value Added Products</a></li>
+     </ul>
+  </li>
+      <li><a href="{% url 'services' %}">Services</a></li>
+<li><a href="{% url 'contact' %}">Contact</a></li>
+<li><a href="{% url 'feedback' %}" class="sign-in">Feedback</a></li>
+    </ul>
+  </nav>
+<!-- <style>
+  
+  .carousel-item img:hover {
+  transform: scale(1.03); /* slight zoom on hover */
+}
+
+* Carousel Image Styling */
+.carousel-item img {
+  height: 480px; /* adjust height */
+  object-fit: cover;
+  filter: brightness(75%);
+  animation: zoomSlide 6s ease-in-out infinite alternate;
+}
+
+/* Image zoom animation */
+@keyframes zoomSlide {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+/* Caption Fade Animation */
+.animate-caption {
+  animation: fadeUp 2s ease-out;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 250px;
+  }
+}
+
+</style> -->
+<!-- //coursoul -->
+<style>
+/* Carousel Image Styling */
+.carousel-item img {
+  height: 480px; /* adjust height */
+  object-fit: cover;
+  filter: brightness(75%);
+  animation: zoomSlide 6s ease-in-out infinite alternate;
+}
+
+/* Image zoom animation */
+@keyframes zoomSlide {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+/* Caption Fade Animation */
+.animate-caption {
+  animation: fadeUp 2s ease-out;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Caption Text Style */
+.carousel-caption {
+  bottom: 22%;
+  text-align: center;
+}
+
+.carousel-caption h2 {
+  font-size: 2.5rem;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.8);
+  letter-spacing: 1px;
+}
+
+.carousel-caption p {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 250px;
+  }
+
+  .carousel-caption h2 {
+    font-size: 1.4rem;
+  }
+
+  .carousel-caption p {
+    font-size: 1rem;
+  }
+}
+</style>
+<!-- Carousel Section -->
+<div id="springCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="{% static 'springimge2\12.png' %}" class="d-block w-100" alt="Spring 1">
+      <div class="carousel-caption d-none d-md-block animate-caption">
+        <h2>Welcome to Gurudev Springs</h2>
+        <p>Precision • Quality • Innovation</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="{% static 'springimge2/13.png' %}" class="d-block w-100" alt="Spring 2">
+      <div class="carousel-caption d-none d-md-block animate-caption">
+        <h2>High Performance Springs</h2>
+        <p>Crafted with excellence for every industry</p>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="{% static 'springimge2/CNC Spring Coiling Machine.png' %}" class="d-block w-100" alt="Spring 3">
+      <div class="carousel-caption d-none d-md-block animate-caption">
+        <h2>Advanced CNC Technology</h2>
+        <p>Delivering precision with every coil</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- aboutsection -->
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<section class="relative overflow-hidden py-20" id="about">
+  <!-- 🔹 Moving Gradient Background -->
+  <div class="absolute inset-0 bg-gradient-to-r from-blue-500 via-blue-300 to-indigo-600 
+              animate-gradient-move opacity-20 blur-3xl"></div>
+
+  <!-- 🔹 Floating Spring Icons -->
+  <img src="{% static 'springimge2/spring_icon1.png' %}" 
+       class="absolute top-10 left-20 w-12 opacity-50 floating-slow" alt="">
+  <img src="{% static 'springimge2\Gemini_Generated_Image_gelytggelytggely.png' %}" 
+       class="absolute bottom-10 right-20 w-16 opacity-40 floating-fast" alt="">
+  <img src="{% static 'springimge2\Torsion Spring.png' %}" 
+       class="absolute top-1/2 right-40 w-10 opacity-30 floating-medium" alt="">
+
+  <!-- 🔹 Content Section -->
+  <div class="relative container mx-auto px-6 flex flex-col md:flex-row items-center justify-center gap-12">
+
+    <!-- Left Image -->
+    <div class="w-full md:w-1/2" data-aos="fade-right" data-aos-duration="1200">
+      <img src="{% static 'springimge2/CNC Spring Coiling Machine.png' %}" 
+           alt="GSPL Springs" 
+           class="rounded-2xl shadow-2xl hover:scale-105 transition-transform duration-700 ease-in-out">
+    </div>
+
+    <!-- Right Content -->
+    <div class="w-full md:w-1/2 text-center md:text-left" data-aos="fade-left" data-aos-duration="1200">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight tracking-tight animate-title">
+        About <span class="text-yellow-300">GSPL Springs Pvt. Ltd.</span>
+      </h2>
+
+      <p class="text-gray-200 mb-6 leading-relaxed text-[17px] fade-in-up">
+        At <b>GSPL Springs Private Limited</b>,  Gurudev Springs Pvt. Ltd.
+ Springs manufacturing Plant at Faridabad, 30kms. from DELHI, operates Under a Eco friendly
+ climaticall y Controlled environment . Employed by the computer auxiliary Software design, a high
+ leve l professiona l R&D team applying perfec t professional tes t apparatus and highly skilled work
+ force having in depth product manufacturing knowledge Our brand
+ reputation of bestb rand in our Segments.
+ The Quality Policy:
+GSPL
+ proudly enjoys
+</b>,  The Quality policy of Gurudev Springs Pvt. Ltd. is based on"Excellences Through Quality"
+ with our Stringnet quality management systems, we are Committed to supply marked quality
+ products at cost effective price.
+ <b> Gurudev Springs Pvt. Ltd. Company shall continually upgrade its quality management
+ systems , resources, skill o fEmployees ,productivity and enhance customor's Satisfaction.</b> and <b>Wire Forms</b>.
+      </p>
+
+      <p class="text-gray-300 mb-6 leading-relaxed text-[16px] fade-in-up">
+        Our facility is equipped with <b>advanced CNC machinery</b> and certified under <b>ISO 9001:2015</b> standards, ensuring 
+        world-class quality and reliability. From automotive to engineering and defense sectors — GSPL Springs powers innovation with integrity.
+      </p>
+
+      <ul class="text-gray-200 mb-6 space-y-2 text-[16px]">
+        <li class="flex items-center gap-2 hover:text-white-300 transition-all">
+          ✅ <span>Excellence through Quality.
+ Sustained Commitment of Customer's S atisfaction.</span>
+        </li>
+        <li class="flex items-center gap-2 hover:text-yellow-700 transition-all">
+          ⚙️ <span>Cutting-edge technology & rigorous quality testing</span>
+        </li>
+        <li class="flex items-center gap-2 hover:text-white-300 transition-all">
+          🤝 <span>Customer-centric design & on-time delivery assurance</span>
+        </li>
+      </ul>
+
+      <a href="#"
+         class="inline-block bg-yellow-400 text-black px-8 py-3 rounded-full font-semibold shadow-lg 
+                hover:bg-yellow-500 hover:shadow-yellow-300/50 transition-all duration-500 transform hover:scale-110 
+                animate-button-glow">
+        Read More
+      </a>
+    </div>
+  </div>
+</section>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1200,
+    once: true,
+  });
+</script>
+<style>
+/* Smooth gradient animation background */
+@keyframes gradient-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-move {
+  background-size: 300% 300%;
+  animation: gradient-move 10s ease infinite;
+}
+
+/* Floating spring icons */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(10deg); }
+}
+@keyframes float-medium {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(-10deg); }
+}
+@keyframes float-fast {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(12deg); }
+}
+
+.floating-slow { animation: float-slow 9s ease-in-out infinite; }
+.floating-medium { animation: float-medium 7s ease-in-out infinite; }
+.floating-fast { animation: float-fast 5s ease-in-out infinite; }
+
+/* Title animation */
+@keyframes fade-slide-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+.animate-title {
+  animation: fade-slide-up 1.2s ease-out;
+}
+
+/* Glow for button */
+@keyframes glow {
+  0% { box-shadow: 0 0 10px rgba(255, 230, 0, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(255, 255, 0, 0.8); }
+  100% { box-shadow: 0 0 10px rgba(255, 230, 0, 0.4); }
+}
+.animate-button-glow {
+  animation: glow 2.5s infinite ease-in-out;
+}
+
+/* Paragraph fade-in */
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+.fade-in-up {
+  animation: fade-in-up 1.5s ease forwards;
+}
+
+/* Luxurious dark-blue background tone */
+#about {
+  background: radial-gradient(circle at top left, #001e3c, #002b4e, #021a2e);
+  color: #e0e6f5;
+}
+
+/* Better readability & elegance */
+#about h2 span {
+  background: linear-gradient(90deg, #ffde59, #ffb347);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#about p b {
+  color: #ffd700;
+}
+
+/* Hover glow on bullet points */
+#about li:hover {
+  transform: translateX(6px);
+  transition: 0.4s ease;
+}
+
+/* Image hover refinement */
+#about img:hover {
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.25);
+}
+
+/* Button refinement */
+#about a:hover {
+  transform: scale(1.1);
+  background: linear-gradient(90deg, #ffdf00, #ffb600);
+  box-shadow: 0 0 20px rgba(255, 223, 0, 0.6);
+}
+</style>
+
+<!-- cardscrolll -->
+
+<section class="relative py-24 overflow-hidden bg-[#010915]" id="products">
+  <!-- ✨ Parallax Glowing Background -->
+  <div class="absolute inset-0 bg-gradient-to-r from-[#001f3f] via-[#002b5c] to-[#001933] animate-gradient-move"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.05),transparent_70%)]"></div>
+
+  <!-- 🌟 Heading -->
+  <div class="relative text-center z-10 mb-16">
+    <h2 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-white to-yellow-400 animate-text-shine">
+      Our Premium Products
+    </h2>
+    <p class="text-gray-300 mt-3 text-lg italic tracking-wide">Crafted with Precision · Engineered for Excellence</p>
+  </div>
+
+  <!-- 🌀 Auto Slider -->
+  <div class="relative max-w-7xl mx-auto overflow-hidden z-10 group">
+    <div class="flex gap-10 animate-scrollX group-hover:[animation-play-state:paused]">
+
+      <!-- 🔹 Product Card -->
+      <div class="card">
+        <img src="{% static 'springimges/tiespring.webp' %}" alt="">
+        <div class="info">
+          <h3>Compression Springs</h3>
+          <p>Built for reliability in heavy-load and precision systems.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{% static 'springimges\extensionspring.jpg' %}" alt="">
+        <div class="info">
+          <h3>Extension Springs</h3>
+          <p>Designed for optimal tension and performance under stress.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{% static 'springimges\gasketsprings.webp' %}" alt="">
+        <div class="info">
+          <h3>Torsion Springs</h3>
+          <p>Deliver controlled rotation and high torsional energy.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{% static 'springimge2/Gemini_Generated_Image_u3esafu3esafu3es.png' %}" alt="">
+        <div class="info">
+          <h3>Wire Forms</h3>
+          <p>Precision-engineered forms for custom industrial use.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{% static 'springimge2/Gasket Spring.png' %}" alt="">
+        <div class="info">
+          <h3>Sheet Metal Components</h3>
+          <p>Advanced metal forming with CNC accuracy and finish.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="{% static 'springimges/extensionspring.jpg' %}" alt="">
+        <div class="info">
+          <h3>Gas Springs</h3>
+          <p>Powerful, consistent, and built for long-lasting performance.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* 🌈 Moving Background Gradient */
+@keyframes gradient-move {
+  0%,100% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+}
+.animate-gradient-move {
+  background-size: 200% 200%;
+  animation: gradient-move 20s ease infinite;
+}
+
+/* 🔁 Auto Scroll Loop */
+@keyframes scrollX {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-scrollX {
+  animation: scrollX 25s linear infinite;
+  display: flex;
+}
+
+/* 🪩 Card Style */
+.card {
+  position: relative;
+  min-width: 300px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  transition: all 0.6s ease;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 20px 60px rgba(255,215,0,0.25);
+}
+
+/* 📸 Image */
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.card:hover img { transform: scale(1.1); }
+
+/* 📝 Info */
+.info {
+  padding: 1rem 1.3rem 2rem;
+  text-align: center;
+}
+.info h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffdb70;
+  margin-bottom: 0.5rem;
+}
+.info p {
+  color: #c9c9c9;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* 💫 Glow Pulse */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(255,215,0,0.05), transparent 70%);
+  animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+@keyframes pulseGlow {
+  0% { opacity: 0.3; transform: scale(1); }
+  100% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* 🌟 Title Shine */
+@keyframes text-shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.animate-text-shine {
+  background-size: 200% auto;
+  animation: text-shine 5s linear infinite;
+}
+
+/* 📱 Responsive */
+@media (max-width: 1024px) {
+  .animate-scrollX { animation-duration: 35s; }
+  .card { min-width: 240px; }
+}
+@media (max-width: 768px) {
+  .animate-scrollX { animation-duration: 45s; }
+  .card { min-width: 220px; }
+  .info h3 { font-size: 1.1rem; }
+  h2 { font-size: 2.2rem; }
+}
+</style>
+
+<!-- herosection  -->
+
+<section class="relative h-[90vh] flex items-center justify-center overflow-hidden bg-cover bg-center" 
+  style="background-image: url('{% static 'springimge2\Industrial Spring Solutions in Warm Glow.png' %}');" id="hero">
+
+  <!-- 🌀 3D Spring -->
+  <div class="absolute inset-0 perspective">
+    <div class="spring3d" id="spring3d"></div>
+  </div>
+
+  <!-- ✨ Floating Golden Particles -->
+  <div class="absolute inset-0 pointer-events-none" id="particles"></div>
+
+  <!-- 🎧 Ambient Sound -->
+  <audio id="bgHum" src="{% static 'music\music1.mp3' %}" loop autoplay muted></audio>
+  <audio id="hoverSound" src="{% static 'music\music1.mp3' %}"></audio>
+
+  <!-- 🧠 Main Content -->
+  <div class="relative z-10 text-center text-white animate-fade-in px-4">
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-4 tracking-wide drop-shadow-[0_5px_10px_rgba(255,215,0,0.6)]">
+  
+    </h1>
+    <p class="text-lg md:text-2xl mb-6 text-gray-200 italic">
+      Engineered for Excellence · Built for Precision
+    </p>
+    <a href="{% url 'contact' %}" 
+       id="quoteBtn"
+       class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:scale-110 transition-all px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-yellow-400/50">
+       Get Quote
+    </a>
+  </div>
+</section>
+
+
+<style>
+/* ✨ Fade-in Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+/* 🎥 Perspective */
+.perspective {
+  perspective: 800px;
+}
+
+/* 🌀 3D Rotating Spring */
+.spring3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg, #d4af37, #ffd700, #d4af37);
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(45deg) rotateY(0deg);
+  animation: rotateSpring 12s linear infinite;
+  filter: brightness(1.3) blur(0.5px);
+  opacity: 0.9;
+}
+@keyframes rotateSpring {
+  0% { transform: translate(-50%, -50%) rotateX(45deg) rotateY(0deg); }
+  100% { transform: translate(-50%, -50%) rotateX(45deg) rotateY(360deg); }
+}
+
+/* ✨ Golden Spark Particles */
+#particles {
+  background: radial-gradient(circle, rgba(255,215,0,0.15) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: moveParticles 25s linear infinite;
+  opacity: 0.6;
+}
+@keyframes moveParticles {
+  from { background-position: 0 0; }
+  to { background-position: 200px 200px; }
+}
+
+/* 🌟 Hover Glow */
+#quoteBtn:hover {
+  box-shadow: 0 0 25px rgba(255,215,0,0.5);
+  text-shadow: 0 0 10px #ffd700;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .spring3d {
+    width: 140px;
+    height: 140px;
+    filter: blur(1.2px);
+    animation: rotateSpring 18s linear infinite;
+  }
+  #particles {
+    background-size: 90px 90px;
+    opacity: 0.4;
+  }
+}
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+  #hero {
+    height: 80vh;
+    padding: 0 1rem;
+  }
+  #hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+  #hero p {
+    font-size: 1rem;
+  }
+  #quoteBtn {
+    padding: 0.6rem 1.6rem;
+    font-size: 0.9rem;
+  }
+  .spring3d {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* 💫 ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes textSlideIn {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+@keyframes moveParticles {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+
+/* 🌄 HERO SECTION */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  transition: all 0.5s ease-in-out;
+}
+
+/* 🌫️ OVERLAY for text clarity */
+.hero-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+  z-index: 1;
+}
+
+/* ✨ CONTENT */
+.hero-section .content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 90%;
+  padding: 0 1rem;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* 🧠 TEXT STYLING */
+.hero-section h1 {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #ffdf70;
+  text-shadow: 0 4px 15px rgba(255, 215, 0, 0.6);
+  margin-bottom: 1rem;
+  animation: slideDown 1.5s ease-out;
+}
+
+.hero-section p {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: #e0e0e0;
+  margin-bottom: 2rem;
+  animation: fadeUp 2s ease-in-out;
+}
+
+/* 🔘 BUTTON */
+.quote-btn {
+  display: inline-block;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.quote-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+}
+
+/* 📱 RESPONSIVE OPTIMIZATION */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 80vh;
+    background-position: center top;
+    background-attachment: scroll;
+  }
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  .hero-section p {
+    font-size: 1rem;
+  }
+  .quote-btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* 💫 ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+
+
+
+<!-- vission aurmission -->
+<section id="vision-mission" class="relative overflow-hidden py-24 px-6 md:px-20 font-[Poppins] bg-gradient-to-br from-[#0a0f1a] via-[#101936] to-[#1b1035] text-white">
+
+  <!-- 🔮 Floating Particles -->
+  <div class="absolute inset-0 overflow-hidden">
+    <div class="absolute w-[200%] h-[200%] bg-[radial-gradient(circle,_rgba(255,215,0,0.05)_2%,_transparent_2%)] 
+                bg-[length:40px_40px] animate-pulse-slow"></div>
+  </div>
+
+  <!-- 🌀 Parallax 3D Background Light -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] bg-[conic-gradient(from_90deg,_#3b82f6,_#9333ea,_#f472b6,_#3b82f6)] 
+              rounded-full blur-3xl opacity-30 animate-spin-slow"></div>
+
+  <!-- Title -->
+  <div class="relative z-10 text-center mb-20" data-aos="zoom-in">
+    <h2 class="text-5xl md:text-6xl font-extrabold tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 drop-shadow-[0_0_15px_rgba(139,92,246,0.7)]">
+      Our Vision & Mission
+    </h2>
+    <p class="mt-5 text-gray-300 font-[Inter] max-w-3xl mx-auto text-lg leading-relaxed">
+      Pioneering engineering excellence through precision, sustainability, and innovation — building the future one spring at a time.
+    </p>
+  </div>
+
+  <!-- Cards -->
+  <div id="cards-container" class="relative z-10 grid md:grid-cols-2 gap-12 max-w-6xl mx-auto perspective-1000">
+
+    <!-- 🌟 Vision Card -->
+    <div class="card group relative bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl p-10 shadow-[0_0_25px_rgba(56,189,248,0.2)] 
+                hover:shadow-[0_0_60px_rgba(56,189,248,0.4)] hover:-translate-y-4 transition-all duration-700 transform-style-preserve-3d">
+      <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-500/10 to-purple-700/10 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-700"></div>
+
+      <div class="relative flex justify-center mb-6 transform group-hover:rotate-y-12 transition-transform duration-700">
+        <div class="w-20 h-20 flex items-center justify-center bg-gradient-to-br from-blue-400 to-indigo-600 
+                    rounded-3xl shadow-lg shadow-blue-500/30 group-hover:scale-110 transition-transform duration-700">
+          <i class="fa-solid fa-eye text-3xl text-white"></i>
+        </div>
+      </div>
+
+      <h3 class="text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-4 text-center drop-shadow-[0_0_10px_rgba(56,189,248,0.5)]">
+        Our Vision
+      </h3>
+      <p class="text-center text-gray-200 font-[Inter] leading-relaxed">
+        To emerge as a <strong>global leader</strong> in precision spring technology — creating sustainable, high-performance solutions that redefine industrial excellence.
+      </p>
+    </div>
+
+    <!-- 🌌 Mission Card -->
+    <div class="card group relative bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl p-10 shadow-[0_0_25px_rgba(168,85,247,0.2)] 
+                hover:shadow-[0_0_60px_rgba(168,85,247,0.5)] hover:-translate-y-4 transition-all duration-700 transform-style-preserve-3d">
+      <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-600/10 to-pink-700/10 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-700"></div>
+
+      <div class="relative flex justify-center mb-6 transform group-hover:-rotate-y-12 transition-transform duration-700">
+        <div class="w-20 h-20 flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-500 
+                    rounded-3xl shadow-lg shadow-pink-500/30 group-hover:scale-110 transition-transform duration-700">
+          <i class="fa-solid fa-rocket text-3xl text-white"></i>
+        </div>
+      </div>
+
+      <h3 class="text-3xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 mb-4 text-center drop-shadow-[0_0_10px_rgba(236,72,153,0.5)]">
+        Our Mission
+      </h3>
+      <p class="text-center text-gray-200 font-[Inter] leading-relaxed">
+        To deliver <strong>next-generation spring systems</strong> through continuous innovation, precision, and dedication — empowering industries to move smarter and faster.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 🎬 Custom CSS Animations -->
+<style>
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+.perspective-1000 { perspective: 1000px; }
+.card:hover { transform: rotateY(8deg) translateY(-10px); }
+
+/* 🌍 Responsive */
+@media (max-width: 768px) {
+  #vision-mission { padding: 4rem 1.5rem; }
+  #cards-container { grid-template-columns: 1fr; }
+  .card:hover { transform: none; }
+}
+</style>
+<!-- footer -->
+
+<!-- ======= Premium Footer with Three.js Auto-Rotating 3D Spring Background ======= -->
+<footer class="relative bg-[#05061a] text-white overflow-hidden py-16 px-6 md:px-20 font-[Inter]">
+
+  <!-- Three.js Canvas (background) -->
+  <div id="three-spring-wrap" class="absolute inset-0 -z-10 pointer-events-none">
+    <canvas id="three-spring-canvas" class="w-full h-full"></canvas>
+    <!-- subtle dark overlay so text remains readable -->
+    <div class="absolute inset-0 bg-black/40"></div>
+  </div>
+
+  <!-- Floating gradient blobs (decorative) -->
+  <div class="absolute top-6 left-6 w-44 h-44 bg-cyan-500/12 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-6 right-6 w-72 h-72 bg-purple-600/12 rounded-full blur-3xl"></div>
+
+  <!-- Main Footer Content -->
+  <div class="relative z-10 grid md:grid-cols-4 sm:grid-cols-2 gap-10 text-center md:text-left">
+
+    <!-- Company Info -->
+    <div class="space-y-4">
+      <h3 class="text-2xl font-bold text-white/95 font-[Poppins]">GSPL Springs Pvt Ltd</h3>
+      <p class="text-gray-200 text-sm leading-relaxed">
+        Precision-engineered springs and components built with innovation, quality, and excellence.
+      </p>
+      <div class="flex justify-center md:justify-start space-x-4 mt-4">
+        <a href="#" class="text-cyan-300 hover:text-white transition-all duration-300"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="text-pink-400 hover:text-white transition-all duration-300"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="text-blue-400 hover:text-white transition-all duration-300"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="text-sky-400 hover:text-white transition-all duration-300"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+
+    <!-- Address (click opens Google Maps) -->
+    <div>
+      <h4 class="text-xl font-semibold mb-3 text-cyan-300 font-[Poppins]">Address</h4>
+      <a href="https://www.google.com/maps?q=Plot+No.+25,+Industrial+Area,+Mehsana,+Gujarat,+India+-+384002"
+         target="_blank"
+         class="block text-gray-100 text-sm leading-relaxed hover:text-cyan-300 transition duration-300">
+        Gurudev Springs Pvt. Ltd.<br> 
+ 22/1, Delhi-Mathura Road, Ballabgarh,
+  42, K.M. Stone, Delhi-Mathura Road,
+ Sikri, Faradabad, Haryana (INDIA)
+ Faridabad-121004, Haryana, (INDIA)
+      </a>
+    </div>
+
+    <!-- Contact Us (click to call / email) -->
+    <div>
+      <h4 class="text-xl font-semibold mb-3 text-cyan-300 font-[Poppins]">Contact Us</h4>
+      <ul class="text-gray-100 text-sm space-y-2">
+        <li>
+          <a href="tel:+91 9899212768" class="hover:text-cyan-300 transition flex items-center md:justify-start">
+            <i class="fas fa-phone-alt text-cyan-400 mr-2"></i> +91 9899212768
+          </a>
+        </li>
+        <li>
+          <a href="mailto:info@gurudevsprings.com" class="hover:text-cyan-300 transition flex items-center md:justify-start">
+            <i class="fas fa-envelope text-cyan-400 mr-2"></i>"info@gurudevsprings.com" 
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gsplsprings.com" target="_blank" class="hover:text-cyan-300 transition flex items-center md:justify-start">
+            <i class="fas fa-globe text-cyan-400 mr-2"></i> www.gsplsprings.com
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 class="text-xl font-semibold mb-3 text-cyan-300 font-[Poppins]">Quick Links</h4>
+      <ul class="space-y-2">
+        <li><a href="#" class="text-gray-100 hover:text-cyan-300 transition-all duration-300">Home</a></li>
+        <li><a href="#" class="text-gray-100 hover:text-cyan-300 transition-all duration-300">About Us</a></li>
+        <li><a href="#" class="text-gray-100 hover:text-cyan-300 transition-all duration-300">Products</a></li>
+        <li><a href="#" class="text-gray-100 hover:text-cyan-300 transition-all duration-300">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="relative z-10 border-t border-white/10 mt-12 pt-6 text-center text-gray-300 text-sm">
+    <p>© {{ current_year|default:2025 }} <span class="text-cyan-400 font-semibold">GSPL Springs Pvt Ltd</span>. All rights reserved.</p>
+    <p class="mt-1 text-gray-400">Developed by <span class="text-purple-300 font-semibold hover:text-white transition">Piyush Verma</span></p>
+  </div>
+</footer>
+
+<!-- ===== Three.js Spring Script ===== -->
+<!-- include three.js from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+
+<script>
+/* ---------------------------
+  Auto-rotating 3D spring
+  - creates a helix tube geometry (spring)
+  - lightweight settings, auto-rotate
+  - overlay kept dark so footer text remains readable
+---------------------------- */
+
+(function () {
+  const canvas = document.getElementById('three-spring-canvas');
+  if (!canvas) return;
+
+  // Renderer
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0); // transparent
+
+  // Scene & Camera
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
+  camera.position.set(0, 0, 350);
+
+  // Lights
+  const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(ambient);
+  const dir1 = new THREE.DirectionalLight(0xffffff, 0.6);
+  dir1.position.set(100, 100, 100);
+  scene.add(dir1);
+  const rim = new THREE.PointLight(0x88f0ff, 0.7, 800);
+  rim.position.set(-200, -100, 200);
+  scene.add(rim);
+
+  // Helix curve class
+  class HelixCurve extends THREE.Curve {
+    constructor(radius = 60, turns = 6, length = 360) {
+      super();
+      this.radius = radius;
+      this.turns = turns;
+      this.length = length;
+    }
+    getPoint(t, optionalTarget = new THREE.Vector3()) {
+      const theta = t * this.turns * Math.PI * 2;
+      const x = this.radius * Math.cos(theta);
+      const y = (t - 0.5) * this.length; // centered
+      const z = this.radius * Math.sin(theta);
+      return optionalTarget.set(x, y, z);
+    }
+  }
+
+  // create tube along helix
+  const helix = new HelixCurve(60, 10, 360);
+  const tubularSegments = 800;
+  const radius = 6;
+  const radialSegments = 16;
+  const closed = false;
+  const geometry = new THREE.TubeGeometry(helix, tubularSegments, radius, radialSegments, closed);
+
+  // Metallic material
+  const material = new THREE.MeshStandardMaterial({
+    color: 0xd4af37, // gold-like
+    metalness: 0.9,
+    roughness: 0.25,
+    emissive: 0x111111,
+    emissiveIntensity: 0.05,
+    envMapIntensity: 0.6,
+  });
+
+  // Mesh
+  const springMesh = new THREE.Mesh(geometry, material);
+  springMesh.rotation.x = Math.PI * 0.25; // tilt a bit
+  springMesh.scale.set(0.75, 0.75, 0.75);
+  scene.add(springMesh);
+
+  // subtle ring + inner highlight using line
+  const lineGeo = new THREE.EdgesGeometry(geometry);
+  const lineMat = new THREE.LineBasicMaterial({ color: 0xfff1c1, transparent: true, opacity: 0.06 });
+  const edges = new THREE.LineSegments(lineGeo, lineMat);
+  edges.rotation.copy(springMesh.rotation);
+  scene.add(edges);
+
+  // Responsive sizing
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const width = Math.max(300, rect.width);
+    const height = Math.max(220, rect.height);
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Animation loop (auto rotate)
+  let animId;
+  const clock = new THREE.Clock();
+  function animate() {
+    const delta = clock.getDelta();
+    // slow steady spin and slight wave oscillation for lively look
+    springMesh.rotation.y += 0.25 * delta; // rotate slowly
+    springMesh.rotation.z = 0.15 * Math.sin(clock.getElapsedTime() * 0.6);
+    edges.rotation.copy(springMesh.rotation);
+    renderer.render(scene, camera);
+    animId = requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Pause rendering when not visible to save CPU
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) cancelAnimationFrame(animId);
+      else animate();
+    });
+  }, { threshold: 0.01 });
+  obs.observe(canvas);
+
+  // Respect prefers-reduced-motion
+  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (media.matches) {
+    // stop animation and set a static subtle rotation
+    cancelAnimationFrame(animId);
+    springMesh.rotation.y = 0.5;
+    renderer.render(scene, camera);
+  }
+})();
+</script>
+
+
+<!-- 3D Parallax Mouse Effect -->
+<script>
+document.addEventListener("mousemove", (e) => {
+  document.querySelectorAll(".card").forEach(card => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    card.style.transform = `rotateY(${x/25}deg) rotateX(${ -y/25}deg) translateY(-10px)`;
+  });
+});
+document.addEventListener("mouseleave", () => {
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.transform = "rotateY(0deg) rotateX(0deg)";
+  });
+});
+</script>
+
+<script>
+const hero = document.getElementById('hero');
+const spring = document.getElementById('spring3d');
+const humSound = document.getElementById('bgHum');
+const hoverSound = document.getElementById('hoverSound');
+const quoteBtn = document.getElementById('quoteBtn');
+
+// 🎧 Unmute sound when user interacts
+document.body.addEventListener('click', () => {
+  humSound.muted = false;
+  humSound.volume = 0.4;
+});
+
+// 🌀 Parallax 3D spring motion
+hero.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 20;
+  const y = (e.clientY / window.innerHeight - 0.5) * 20;
+  spring.style.transform = `translate(-50%, -50%) rotateX(${45 - y}deg) rotateY(${x}deg)`;
+});
+
+hero.addEventListener('mouseleave', () => {
+  spring.style.transform = `translate(-50%, -50%) rotateX(45deg) rotateY(0deg)`;
+});
+
+// 🔊 Hover metallic sound
+quoteBtn.addEventListener('mouseenter', () => {
+  hoverSound.currentTime = 0;
+  hoverSound.volume = 0.6;
+  hoverSound.play();
+});
+</script>
+
+<!-- AOS Script -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1200,
+    once: true,
+  });
+</script>
+
+ <script>
+function toggleMenu() {
+  const nav = document.getElementById("navLinks");
+  nav.classList.toggle("show");
+}
+
+function toggleDropdown(event) {
+  event.currentTarget.classList.toggle("active");
+  const dropdown = event.currentTarget.querySelector(".dropdown-content");
+  if (dropdown.style.display === "flex") {
+    dropdown.style.display = "none";
+  } else {
+    dropdown.style.display = "flex";
+    dropdown.style.flexDirection = "column";
+  }
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - GSPL Springs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===== Global ===== */
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #04060f, #0d1228, #050812);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 🌌 Floating Background Glow */
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(0,255,255,0.15), transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,0,255,0.15), transparent 50%);
+      animation: moveGlow 8s ease-in-out infinite alternate;
+      z-index: 0;
+      filter: blur(70px);
+    }
+    @keyframes moveGlow {
+      from { transform: scale(1) translateY(0px); }
+      to { transform: scale(1.1) translateY(30px); }
+    }
+
+    /* ===== Layout Container ===== */
+    .contact-container {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 6rem;
+      gap: 3rem;
+      animation: fadeIn 1.8s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Left: Form Box ===== */
+    .form-box {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      padding: 2.5rem;
+      border-radius: 25px;
+      box-shadow: 0 0 30px rgba(0,255,255,0.3);
+      animation: floatLeft 6s ease-in-out infinite alternate;
+      transform-style: preserve-3d;
+    }
+    @keyframes floatLeft {
+      from { transform: translateY(0px) rotateY(1deg); }
+      to { transform: translateY(20px) rotateY(-1deg); }
+    }
+
+    .form-box h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #00ffff;
+      text-shadow: 0 0 20px #00ffff;
+      text-align: center;
+      margin-bottom: 1rem;
+      animation: glowText 2s ease-in-out infinite alternate;
+    }
+    @keyframes glowText {
+      from { text-shadow: 0 0 15px #00ffff; }
+      to { text-shadow: 0 0 30px #4f46e5; }
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #00ffff;
+      background: rgba(0,255,255,0.08);
+      box-shadow: 0 0 15px rgba(0,255,255,0.4);
+      transform: scale(1.03);
+      outline: none;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(90deg, #2563eb, #4f46e5, #9333ea);
+      padding: 0.9rem;
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 20px rgba(0,255,255,0.4);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #06b6d4, #4f46e5, #9333ea);
+      box-shadow: 0 0 30px rgba(0,255,255,0.6);
+    }
+
+    /* ===== Right: Map Box ===== */
+    .map-box {
+      flex: 1.2;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0,255,255,0.25);
+      animation: floatRight 6s ease-in-out infinite alternate;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes floatRight {
+      from { transform: translateY(0px) rotateY(-1deg); }
+      to { transform: translateY(25px) rotateY(1deg); }
+    }
+
+    iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+      transition: 0.5s;
+    }
+
+    iframe:hover {
+      transform: scale(1.02);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .contact-container {
+        flex-direction: column;
+        padding: 2rem 1rem;
+      }
+      .map-box {
+        margin-top: 2rem;
+        width: 100%;
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <div class="contact-container">
+    <!-- Left: Form -->
+    <div class="form-box">
+      <h1><i class="fa-solid fa-envelope-open-text mr-2"></i>Contact GSPL Springs</h1>
+      <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit"><i class="fa-solid fa-paper-plane mr-2"></i> Send Message</button>
+      </form>
+    </div>
+
+    <!-- Right: Map -->
+    <div class="map-box">
+      <iframe 
+        src="https://www.google.com/maps?q=Faridabad,+India&output=embed"
+        allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</body>
+</html>
