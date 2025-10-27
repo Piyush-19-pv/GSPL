@@ -26,6 +26,15 @@ SECRET_KEY = 'django-insecure-c9okd$1g$89#s4zbldkkswc-*ec%rig0mn+2ox#y-s)j#s@$i%
 DEBUG = True
 
 ALLOWED_HOSTS = []
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+ALLOWED_HOSTS = ['*']
+
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 
 # Application definition
